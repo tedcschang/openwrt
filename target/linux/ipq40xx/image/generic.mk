@@ -1499,3 +1499,27 @@ define Device/zyxel_wre6606
 endef
 # Missing DSA Setup
 #TARGET_DEVICES += zyxel_wre6606
+
+define Device/zyxel_wsq50-ubootmod
+	$(call Device/FitImage)
+	DEVICE_VENDOR := Zyxel
+	DEVICE_MODEL := WSQ50 and WSQ60 (ubootmod)
+	DEVICE_DTS_CONFIG := config@ap.wsq50
+	SOC := qcom-ipq4019
+	KERNEL_SIZE := 16m
+	IMAGE_SIZE := 128m
+	DEVICE_PACKAGES := ath10k-firmware-qca9984-ct ipq-wifi-zyxel_wsq50 kmod-fs-ext4 kmod-leds-lp5562 e2fsprogs
+endef
+TARGET_DEVICES += zyxel_wsq50-ubootmod
+
+define Device/zyxel_wsq5060
+	$(call Device/FitImage)
+	DEVICE_VENDOR := Zyxel
+	DEVICE_MODEL := WSQ50 and WSQ60 (experimental)
+	DEVICE_DTS_CONFIG := config@ap.wsq50
+	SOC := qcom-ipq4019
+	KERNEL_SIZE := 16m
+	IMAGE_SIZE := 128m
+	DEVICE_PACKAGES := ath10k-firmware-qca9984-ct ipq-wifi-zyxel_wsq50 kmod-fs-ext4 kmod-leds-lp5562 e2fsprogs
+endef
+TARGET_DEVICES += zyxel_wsq5060

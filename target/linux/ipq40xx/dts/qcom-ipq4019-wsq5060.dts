@@ -1,0 +1,138 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+
+/*
+ * Device Tree Source for Zyxel WSQ50(Multy X) and WSQ60(Multy Plus)
+ */
+
+#include "qcom-ipq4019-wsq5060.dtsi"
+
+/ {
+	model = "Zyxel WSQ50 and WSQ60";
+	compatible = "zyxel,wsq5060", "qcom,ipq4019";
+};
+
+&spi_flash {
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		partition@0 {
+			label = "0:SBL1";
+			reg = <0x0 0x40000>;
+			read-only;
+		};
+
+		partition@40000 {
+			label = "0:MIBIB";
+			reg = <0x40000 0x20000>;
+			read-only;
+		};
+
+		partition@60000 {
+			label = "0:QSEE";
+			reg = <0x60000 0x60000>;
+			read-only;
+		};
+
+		partition@c0000 {
+			label = "0:QSEE_1";
+			reg = <0xc0000 0x60000>;
+			read-only;
+		};
+
+		partition@120000 {
+			label = "0:CDT";
+			reg = <0x120000 0x10000>;
+			read-only;
+		};
+
+		partition@130000 {
+			label = "0:CDT_1";
+			reg = <0x130000 0x10000>;
+			read-only;
+		};
+
+		partition@140000 {
+			label = "0:DDRPARAMS";
+			reg = <0x140000 0x10000>;
+			read-only;
+		};
+
+		partition@150000 {
+			label = "0:APPSBL";
+			reg = <0x150000 0x100000>;
+			read-only;
+		};
+
+		partition@250000 {
+			label = "0:APPSBL_1";
+			reg = <0x250000 0x100000>;
+			read-only;
+		};
+
+		partition@350000 {
+			label = "0:APPLOCAL";
+			reg = <0x350000 0x20000>;
+			read-only;
+		};
+
+		partition@370000 {
+			label = "0:APPSBLENV";
+			reg = <0x370000 0x10000>;
+
+			nvmem-layout {
+				compatible = "u-boot,env";
+
+				macaddr_base: ethaddr {
+					#nvmem-cell-cells = <1>;
+				};
+			};
+		};
+
+		partition@380000 {
+			label = "0:ART";
+			reg = <0x380000 0x10000>;
+			read-only;
+
+			nvmem-layout {
+				compatible = "fixed-layout";
+				#address-cells = <1>;
+				#size-cells = <1>;
+
+				caldata_1000: calibration@1000 {
+					reg = <0x1000 0x2f20>;
+				};
+
+				caldata_5000: calibration@5000 {
+					reg = <0x5000 0x2f20>;
+				};
+
+				caldata_9000: calibration@9000 {
+					reg = <0x9000 0x2f20>;
+				};
+			};
+		};
+
+		partition@390000 {
+			label = "0:BOOTCONFIG";
+			reg = <0x390000 0x10000>;
+		};
+
+		partition@3a0000 {
+			label = "0:BOOTCONFIG1";
+			reg = <0x3a0000 0x10000>;
+		};
+
+		partition@3b0000 {
+			label = "0:DATA";
+			reg = <0x3b0000 0x40000>;
+		};
+
+		partition@3f0000 {
+			label = "0:CRT";
+			reg = <0x3f0000 0x10000>;
+			read-only;
+		};
+	};
+};
