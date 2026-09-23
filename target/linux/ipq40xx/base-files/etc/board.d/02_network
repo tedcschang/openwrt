@@ -72,7 +72,8 @@ ipq40xx_setup_interfaces()
 	ezviz,cs-w3-wd1200g-eup|\
 	netgear,rbr40|\
 	netgear,rbr50|\
-	netgear,srr60)
+	netgear,srr60|\
+	zyxel,wsq5060)
 		ucidef_set_interfaces_lan_wan "lan1 lan2 lan3" "wan"
 		;;
 	avm,fritzbox-7530|\
